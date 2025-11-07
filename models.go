@@ -15,6 +15,7 @@ type ServerConfig struct {
 type CreateImWsClientParam struct {
 	ServerConfig      *ServerConfig // 内网直连
 	ProxyServerConfig *ServerConfig // 走代理
+	SystemManagerImId int64         // 超级管理员ID，选填
 }
 
 type WsNoticeRequest struct {

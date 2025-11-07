@@ -11,8 +11,9 @@ import (
 )
 
 type ImWsClient struct {
-	ImHttpClient    *ImHttpClient                   // 直连im服务发消息
-	ProxyHttpClient *ProxySDK.ProxyServerHttpClient // 走代理服务
+	ImHttpClient      *ImHttpClient                   // 直连im服务发消息
+	ProxyHttpClient   *ProxySDK.ProxyServerHttpClient // 走代理服务
+	SystemManagerImId int64
 }
 
 func NewImWsClient(param *CreateImWsClientParam) *ImWsClient {
@@ -32,6 +33,7 @@ func NewImWsClient(param *CreateImWsClientParam) *ImWsClient {
 		imWsClient.ProxyHttpClient = proxyClient
 	}
 
+	imWsClient.SystemManagerImId = param.SystemManagerImId
 	return imWsClient
 }
 
@@ -118,4 +120,22 @@ func (thiz *ImWsClient) selectServer(options *Options) (string, error) {
 		}
 	}
 	return "", errors.New("ImWsClient未初始化完成，请检查配置信息")
+}
+
+// 使用系统管理员发送消息. 系统管理员ID必须在NewImWsClient()时设置
+func (thiz *ImWsClient) SendMessageBySystemManager(ctx context.Context, param *WsMsgRequest, options *Options) (map[string]interface{}, error) {
+	if thiz.SystemManagerImId <= 0 {
+		return nil, errors.New("系统管理员ID未设置")
+	}
+	param.SenderId = thiz.SystemManagerImId
+	return thiz.SendMessage(ctx, param, options)
+}
+
+// 使用系统管理员发送通知. 系统管理员ID必须在NewImWsClient()时设置
+func (thiz *ImWsClient) SendNoticeBySystemManager(ctx context.Context, param *WsNoticeRequest, options *Options) (map[string]interface{}, error) {
+	if thiz.SystemManagerImId <= 0 {
+		return nil, errors.New("系统管理员ID未设置")
+	}
+	param.SenderId = thiz.SystemManagerImId
+	return thiz.SendNotice(ctx, param, options)
 }
