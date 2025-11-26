@@ -39,3 +39,9 @@ type WsMsgRequest struct {
 type Options struct {
 	UseProxyServer bool // 强制走代理服务
 }
+
+type ImUser struct {
+	ImId     int64  `json:"imId"`
+	Nickname string `json:"nickname"`
+	Avatar   string `json:"avatar"`
+}
