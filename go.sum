@@ -1,11 +1,7 @@
-github.com/goccy/go-json v0.10.5 h1:Fq85nIqj+gXn/S5ahsiTlK3TmC85qgirsdTP/+DeaC4=
-github.com/goccy/go-json v0.10.5/go.mod h1:oq7eo15ShAhp70Anwd5lgX2pLfOS3QCiwU/PULtXL6M=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/lib/pq v1.10.9 h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw=
 github.com/lib/pq v1.10.9/go.mod h1:AlVN5x4E4T544tWzH6hKfbfQvm3HdbOxrmggDNAPY9o=
-github.com/litecodex/go-common v1.0.5 h1:H7BUTFGOWw/tLJn5wbbtQqwWfOFK8UwSCdzgE8ljoY8=
-github.com/litecodex/go-common v1.0.5/go.mod h1:eO6FmI+inYXMLmB6rVyRcpAWfArqZUncws8/ZKI3hPQ=
 github.com/litecodex/go-proxy-sdk v1.0.1 h1:AyKDv4dY4VRl+TJ4ZdrPNE2VIsboQQ2Ed49SdBCgL4w=
 github.com/litecodex/go-proxy-sdk v1.0.1/go.mod h1:HeEFeGfVn/QUQmjSdNp7yPVRkNtyJAFQYzEazbksDws=
 github.com/sulirlinc/go-signature-sdk v1.0.10 h1:JwieZLCl+xpxgUMLNgiT8vW39zBeSpF5hgMUIB3c0QM=

@@ -5,6 +5,7 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -12,8 +13,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	StringUtil "github.com/litecodex/go-common/string_util"
 )
 
 type ImHttpClient struct {
@@ -56,7 +55,7 @@ func (c *ImHttpClient) Post(path string, data map[string]interface{}, customHead
 
 	var signContent string
 	for _, k := range keys {
-		signContent += StringUtil.MustToString(requestBody[k])
+		signContent += mustToString(requestBody[k])
 	}
 	signContent += c.AppSecret
 
@@ -98,4 +97,48 @@ func (c *ImHttpClient) Post(path string, data map[string]interface{}, customHead
 		return nil, err
 	}
 	return result, nil
+}
+
+func mustToString(obj interface{}) string {
+	if obj == nil {
+		return ""
+	}
+
+	switch v := obj.(type) {
+	case string:
+		return obj.(string)
+	case int:
+		return fmt.Sprintf("%d", v)
+	case int8:
+		return fmt.Sprintf("%d", v)
+	case int16:
+		return fmt.Sprintf("%d", v)
+	case int32:
+		return fmt.Sprintf("%d", v)
+	case int64:
+		return fmt.Sprintf("%d", v)
+	case uint:
+		return fmt.Sprintf("%d", v)
+	case uint8:
+		return fmt.Sprintf("%d", v)
+	case uint16:
+		return fmt.Sprintf("%d", v)
+	case uint32:
+		return fmt.Sprintf("%d", v)
+	case uint64:
+		return fmt.Sprintf("%d", v)
+	case float32:
+		return fmt.Sprintf("%f", v)
+	case float64:
+		return fmt.Sprintf("%f", v)
+	case bool:
+		return fmt.Sprintf("%t", v)
+	default:
+		// 对于未知类型，使用 JSON 序列化。序列化失败后会抛异常
+		jsonBytes, err := json.Marshal(obj)
+		if err != nil {
+			return ""
+		}
+		return string(jsonBytes)
+	}
 }

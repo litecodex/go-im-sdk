@@ -2,11 +2,11 @@ package ImSDK
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"strings"
 
 	"github.com/google/uuid"
-	JSON "github.com/litecodex/go-common/json_util"
 	ProxySDK "github.com/litecodex/go-proxy-sdk"
 )
 
@@ -47,7 +47,7 @@ func (thiz *ImWsClient) SendNotice(ctx context.Context, reqData *WsNoticeRequest
 
 	if serverType == ServerInternal {
 		// 内网直连服务
-		return thiz.ImHttpClient.Post("/open-api/ws-notice", JSON.MustParseToMap(reqData), nil)
+		return thiz.ImHttpClient.Post("/open-api/ws-notice", mustParseToMap(reqData), nil)
 	} else if serverType == ServerProxy {
 		// 外网走代理服务
 		return thiz.ProxyHttpClient.Post("im-server", "/api/v1/open-api/ws-notice", reqData)
@@ -78,7 +78,7 @@ func (thiz *ImWsClient) SendMessage(ctx context.Context, param *WsMsgRequest, op
 		param.RequestId = strings.ReplaceAll(u.String(), "-", "")
 	}
 	msg := make(map[string]interface{})
-	err = JSON.Parse(param.Data, &msg)
+	err = json.Unmarshal([]byte(param.Data), &msg)
 	if err != nil {
 		return nil, errors.New("data字段，必须是json格式，map对象类型")
 	}
@@ -88,7 +88,7 @@ func (thiz *ImWsClient) SendMessage(ctx context.Context, param *WsMsgRequest, op
 	reqData["senderId"] = param.SenderId
 	reqData["receiverId"] = param.ReceiverId
 	reqData["talkMode"] = param.TalkMode
-	reqData["data"] = JSON.MustStringify(msg)
+	reqData["data"] = mustStringify(msg)
 
 	if serverType == ServerInternal {
 		// 内网直连服务
@@ -138,4 +138,45 @@ func (thiz *ImWsClient) SendNoticeBySystemManager(ctx context.Context, param *Ws
 	}
 	param.SenderId = thiz.SystemManagerImId
 	return thiz.SendNotice(ctx, param, options)
+}
+
+func mustParseToMap(obj interface{}) map[string]interface{} {
+	var result map[string]interface{}
+	if jsonString, ok := obj.(string); ok {
+		// 使用 json.Unmarshal 将 JSON 字符串解析到 map 中
+		err := json.Unmarshal([]byte(jsonString), &result)
+		if err != nil {
+			panic(err)
+		}
+		return result
+	} else {
+		mustParse(mustStringify(obj), &result)
+		return result
+	}
+}
+
+func mustParse(jsonString string, result interface{}) {
+	err := json.Unmarshal([]byte(jsonString), &result)
+	if err != nil {
+		panic(err)
+	}
+}
+
+func mustStringify(data interface{}) string {
+	result, err := stringify(data)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
+func stringify(data interface{}) (string, error) {
+	if str, isString := data.(string); isString {
+		return str, nil
+	}
+	jsonBytes, err := json.Marshal(data)
+	if err != nil {
+		return "", err
+	}
+	return string(jsonBytes), nil
 }

@@ -2,11 +2,10 @@ package ImSDK
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
-
-	JSON "github.com/litecodex/go-common/json_util"
 )
 
 func TestSendNoticeMsg(t *testing.T) {
@@ -26,12 +25,13 @@ func TestSendNoticeMsg(t *testing.T) {
 	msg := map[string]interface{}{
 		"content": "Hello",
 	}
+	jsonBytes, _ := json.Marshal(msg)
 	wsClient.SendMessage(context.TODO(), &WsMsgRequest{
 		RequestId:  fmt.Sprintf("test|%d", time.Now().Unix()), // 全局唯一id，用于防止消息重发
 		SenderId:   77524023,                                  // 超级管理员
 		ReceiverId: 77518866,
-		TalkMode:   TalkModeP2P,             // 私聊
-		Data:       JSON.MustStringify(msg), // 内容
+		TalkMode:   TalkModeP2P,       // 私聊
+		Data:       string(jsonBytes), // 内容
 		Type:       MsgTypeText,
 	}, &Options{
 		UseProxyServer: false, // 可选配置，强制走代理服务

@@ -2,10 +2,9 @@ package ImSDK
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"testing"
-
-	JSON "github.com/litecodex/go-common/json_util"
 )
 
 func TestQueryUsers(t *testing.T) {
@@ -25,5 +24,6 @@ func TestQueryUsers(t *testing.T) {
 	users, _ := client.GetUsers(context.TODO(), int64(77518866), &Options{
 		UseProxyServer: false, // 可选配置，强制走代理服务
 	})
-	fmt.Println(JSON.MustStringify(users))
+	jsonBytes, _ := json.Marshal(users)
+	fmt.Println(string(jsonBytes))
 }
